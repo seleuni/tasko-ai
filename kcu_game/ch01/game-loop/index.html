@@ -1,0 +1,24 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.5 게임 루프와 deltaTime</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>1.5 게임 루프와 deltaTime</h1>
+      <p class="desc">
+        빨간 공은 매 프레임 +3px 이동하고, 파란 공은 초당 180px(deltaTime)로 이동합니다.
+      </p>
+      <canvas id="stage"></canvas>
+      <div class="controls">
+        <button id="toggleBtn" type="button">일시정지</button>
+        <button id="resetBtn" type="button">위치 초기화</button>
+        <span id="infoText" class="info">FPS: 0 | dt: 0.000초</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
