@@ -1,8 +1,11 @@
-export default clamp(value, min, max){
-
-}
-{
-return value;
+export function clamp(value, min, max){
+  if (value < min) {
+    return min;
+  }
+  if (value > max) {
+    return max;
+  }
+  return value;
 }
 
 //2점의 거리 계산 피타고라스 수식 활용
@@ -10,7 +13,7 @@ return value;
 export function getDistance(x1, y1, x2, y2) {
   const dx = x2-x1;
   const dy = y2-y1;
-  //return Math.sqrt(dx*dx+xy*xy);
+  //return Math.sqrt(dx*dx+dy*dy);
   return Math.hypot(dx,dy);
 }
 
@@ -32,16 +35,14 @@ export function pickWeighted(items) {
   for (const item of items){
     totalWeight += item.weight;
   }
-  //totalWight <=5
+  //totalWeight <=5
 
-  let target = Math.random*totalWeight;
+  let target = Math.random()*totalWeight;
   for (const item of items) {
-    for (const item of items) {
-      target = target - item.weight;
-      if(target<0) {
-        return item.name;
-      }
-      return items[items.length -1].name;
+    target = target - item.weight;
+    if (target < 0) {
+      return item.name;
     }
   }
+  return items[items.length -1].name;
 }
