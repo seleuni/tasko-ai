@@ -1,0 +1,22 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.7 상태 객체와 destroy 패턴</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>1.7 상태 객체 설계와 mount · destroy 패턴</h1>
+      <div class="toolbar">
+        <button id="mountBtn" type="button">게임 마운트</button>
+        <button id="unmountBtn" type="button">게임 언마운트 (destroy)</button>
+        <button id="lockBtn" type="button">키 입력 잠금: 해제됨</button>
+        <span id="loopCount" class="badge">실행 중인 루프: 0개</span>
+      </div>
+      <div id="gameContainer" class="stage-box"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
