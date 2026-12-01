@@ -1,3 +1,5 @@
+import { act } from "react";
+
 //현재 살아있는 게임 루프 개수를 확인 하기 위한 카운터
 let activeLoopCount = 0; //2가 되면 안됨
 
@@ -107,13 +109,13 @@ export function mount(container, options = {}) {
 
   window.addEventListener("keydown", onKeyDown);
 
-  function onKeyup(event) {
+  function onKeyUp(event) {
     //pressedKeys에 입력된 키값 제거하기
 
     pressedKeys.delete(event.key.toLowerCase());
   }
 
-  window.addEventListener("keyup", onKeyup);
+  window.addEventListener("keyup", onKeyUp);
 
   //mount() 안, canvas 만든 곳 근처에 한번만 생성
   const info = document.createElement("div");
@@ -153,20 +155,22 @@ export function mount(container, options = {}) {
     const nextBalls = [];
     for(const ball of state.balls) {
       //공이 이동
-      ball.y = ball.y + ball.speed * dt;
+      ball.y = ball.y + ball.spped * dt
 
-      //플레이어와 충돌 검사 (원-사각형)
-      const p = state.player;
-      const nearX = Math.max(p.x, Math.min(ball.x, p.x + p.w));
-      const nearY = Math.max(p.y, Math.min(ball.y, p.y + p.h));
-      const dx = ball.x - nearX;
-      const dy = ball.y - nearY;
-      if(dx * dx + dy * dy <= ball.radius * ball.radius) {
+      //충돌테스트
+      //공이 player의 좌우 폭 안에 있으면 
+      const hitX = ball.x + ball.radius > state.player.x && 
+      state.player.x + state.player.w > ball.x - ball.radius;
+      
+      const hitY = ball.y + ball.radius > state.player.y && 
+      state.player.y + state.player.h > ball.y - ball.radius;
+      
+      if(hitX && hitY) {
+        //충돌
         state.phase = "ended";
-        startBtn.textContent = "다시 시작 (Space)";
-        pressedKeys.clear();
-        break;
+        startBtn.textContent = "다시시작(Space)"
       }
+
 
       //공이 바닥에 떨어지면 처리
       //아직 남아있는 공 (화면에 보이는 공)
@@ -197,13 +201,27 @@ export function mount(container, options = {}) {
    ctx.fillRect(state.player.x, state.player.y, state.player.w, state.player.h);
 
    //공 그리기 
-   ctx.fillStyle = "#ef4444";
+   ctx.fillStyle = " "
    for(const ball of state.balls) {
-     ctx.beginPath();
-     ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-     ctx.fill();
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PY*2);
+    ctx.fill();
+   }
+
+   // 상태랑 점수표시
+   ctx.fillStyle = "#1e293b";
+   ctx.font = "bold 15px Malgun Gothic, sans-serif";
+   ctx.fillText(`상태: ${state.phase} | 점수: ${Math.floor(state.score)}`, 14, 24);
+
+   if(state.phase === "idle") {
+    ctx.fillText("시작 버튼 또는 Space를 눌러 공을 피하세요!", 125, HEIGHT/2);
+   } else if(state.phase === "pause") {
+    ctx.fillText("일시정지 중 (P 키로 계속)", 190, HEIGHT /2 );
+   } else if(state.phase === "end") {
+    ctx.fillText(`게임 오버! 최종 점수: ${Math.floor(state.score)}`, 170, HEIGHT / 2)''
    }
   }
+
 
   // 6. 게임루프
 
@@ -217,33 +235,37 @@ export function mount(container, options = {}) {
     rafld = requestAnimationFrame(loop);
   }
 
-  //루프 시작: 살아있는 루프 개수 증가
-  activeLoopCount++;
-  if (options.onLoopChange) { options.onLoopChange(activeLoopCount); }
+  activeLoopCount = activeLoopCount + 1;
+  if(options.onLoopChange) {
+    options.onLoopChange(activeLoopCount);
+  }
+
   rafld = requestAnimationFrame(loop); //루프 자동실행
+  
+  return {
+    setInputEnabled(enabled) {
+      state.inputEnabled = enabled;
+      if(!enabled) {
+        pressedKeys.clear();
+      }
 
-  //7. 외부에 공개하는 제어 함수
-  function setInputEnabled(enabled) {
-    state.inputEnabled = enabled;
-    if (!enabled) { pressedKeys.clear(); } //잠그는 순간 눌려있던 키 해제
+    },
+    destroy() {
+      if(isDestroyed) {return;}
+      isDestroyed = true;
+
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      startBtn.removeEventListener("click", onStartClick);
+      pressedKeys.clear();
+      container.innerHTML= "";
+      activeLoopCount = activeLoopCount - 1;
+      if(options.onLoopChange){
+        options.onLoopChange(activeLoopCount);
+      }
+    },
   }
-
-  function destroy() {
-    if (isDestroyed) { return; } //중복 호출 방지
-    isDestroyed = true;
-
-    cancelAnimationFrame(rafld);
-    window.removeEventListener("keydown", onKeyDown);
-    window.removeEventListener("keyup", onKeyup);
-    startBtn.removeEventListener("click", onStartClick);
-    pressedKeys.clear();
-    container.innerHTML = "";
-
-    activeLoopCount--;
-    if (options.onLoopChange) { options.onLoopChange(activeLoopCount); }
-  }
-
-  return { destroy, setInputEnabled };
 }
 
 

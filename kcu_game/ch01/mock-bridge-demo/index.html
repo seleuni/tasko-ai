@@ -1,0 +1,38 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.8 Mock Bridge 2인 테스트</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>1.8 Mock Bridge 2인 실시간 테스트</h1>
+      <p class="desc">
+        브라우저 탭을 2개 열어 한쪽은 1P, 다른 쪽은 2P로 연결한 뒤 방향키로 움직여 보세요.
+      </p>
+
+      <div class="toolbar">
+        <label>
+          역할:
+          <select id="playerSelect">
+            <option value="p1">1P (파랑)</option>
+            <option value="p2">2P (주황)</option>
+          </select>
+        </label>
+        <button id="connectBtn" type="button">연결 및 시작</button>
+        <button id="disconnectBtn" type="button">연결 해제</button>
+      </div>
+
+      <div class="layout">
+        <div id="gameContainer" class="stage-box"></div>
+        <aside class="log-box">
+          <h2>시스템 로그 (emitLog)</h2>
+          <ul id="logList"></ul>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
