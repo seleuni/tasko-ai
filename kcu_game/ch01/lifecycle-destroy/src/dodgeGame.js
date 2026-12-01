@@ -1,5 +1,3 @@
-import { act } from "react";
-
 //현재 살아있는 게임 루프 개수를 확인 하기 위한 카운터
 let activeLoopCount = 0; //2가 되면 안됨
 
@@ -155,7 +153,7 @@ export function mount(container, options = {}) {
     const nextBalls = [];
     for(const ball of state.balls) {
       //공이 이동
-      ball.y = ball.y + ball.spped * dt
+      ball.y = ball.y + ball.speed * dt;
 
       //충돌테스트
       //공이 player의 좌우 폭 안에 있으면 
@@ -168,7 +166,9 @@ export function mount(container, options = {}) {
       if(hitX && hitY) {
         //충돌
         state.phase = "ended";
-        startBtn.textContent = "다시시작(Space)"
+        startBtn.textContent = "다시시작(Space)";
+        pressedKeys.clear();
+        break;
       }
 
 
@@ -201,10 +201,10 @@ export function mount(container, options = {}) {
    ctx.fillRect(state.player.x, state.player.y, state.player.w, state.player.h);
 
    //공 그리기 
-   ctx.fillStyle = " "
+   ctx.fillStyle = "#ef4444";
    for(const ball of state.balls) {
     ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PY*2);
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI*2);
     ctx.fill();
    }
 
@@ -215,10 +215,10 @@ export function mount(container, options = {}) {
 
    if(state.phase === "idle") {
     ctx.fillText("시작 버튼 또는 Space를 눌러 공을 피하세요!", 125, HEIGHT/2);
-   } else if(state.phase === "pause") {
+   } else if(state.phase === "paused") {
     ctx.fillText("일시정지 중 (P 키로 계속)", 190, HEIGHT /2 );
-   } else if(state.phase === "end") {
-    ctx.fillText(`게임 오버! 최종 점수: ${Math.floor(state.score)}`, 170, HEIGHT / 2)''
+   } else if(state.phase === "ended") {
+    ctx.fillText(`게임 오버! 최종 점수: ${Math.floor(state.score)}`, 170, HEIGHT / 2);
    }
   }
 
@@ -254,7 +254,7 @@ export function mount(container, options = {}) {
       if(isDestroyed) {return;}
       isDestroyed = true;
 
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(rafld);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       startBtn.removeEventListener("click", onStartClick);
