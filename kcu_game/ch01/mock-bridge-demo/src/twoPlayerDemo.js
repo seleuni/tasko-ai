@@ -56,6 +56,8 @@ export function mount(container, bridge, options = {}) {
   }
   window.addEventListener("keyup", onKeyUp);
 
+    bridge.emitLog(`${myId.toUpperCase()} 플레이어가 입장했습니다.`);
+
   //통신이벤트처리
   const offStream = bridge.onStream(
     (type, payload, senderId) => {
@@ -101,7 +103,7 @@ export function mount(container, bridge, options = {}) {
     if( me.y > HEIGHT - 20 ) { me.y = HEIGHT - 20; }
 
     //코인 충돌테스트 해서 점수 얻기
-    const distance = Math.hypot(me.x - state.coin.x, me.y, state.coin.y);
+    const distance = Math.hypot(me.x - state.coin.x, me.y - state.coin.y);
     if(distance < 20+ state.coin.radius) {
       //충돌이면 점수 up
       state.scores[myId] = state.scores[myId] + 1;
@@ -121,6 +123,19 @@ export function mount(container, bridge, options = {}) {
           nextCoin, 
         }
       );
+
+        bridge.emitLog(`${myId.toUpperCase()}가 코인을 먹었습니다! (${state.scores[myId]}점)`);
+
+        if (state.scores[myId] >= 5) {
+        state.finished = true;
+        bridge.emitLog(`${myId.toUpperCase()} 승리!`);
+        bridge.reportResult({
+          winnerId: myId,
+          loserId: otherId,
+          scores: { ...state.scores },
+          isDraw: false,
+        });
+        }
     }
 
     //초당 20회 나의 이동좌표 보내기(0.05초마다)
@@ -136,20 +151,9 @@ export function mount(container, bridge, options = {}) {
     ctx.fillStyle = "#f8fafc";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    //플레이어 그리기
-    for( const id of ["p1","p2"]) {
-      const player = state.players[id];
-      ctx.fillStyle = player.color;
-      ctx.beginPath();
-      ctx.arc(player.x, player.y, 20, 0, Math.PI*2);
-      ctx.fill();
-    }
-
-    //좌표 표시 (플레이어 위에 보이도록 나중에 그림)
     ctx.fillStyle = "#dc2626";
     ctx.font = "bold 22px Malgun Gothic, sans-serif";
-    ctx.fillText(`id: ${myId} => p1: ${state.scores.p1}점,(${state.players.p1.x.toFixed(0)},${state.players.p1.y.toFixed(0)}) 
-    / p2: ${state.scores.p2}점, (${state.players.p2.x.toFixed(0)},${state.players.p2.y.toFixed(0)}) `, 20, HEIGHT-20);
+    ctx.fillText(`id: ${myId} => p1: ${state.scores.p1}점 (${state.players.p1.x.toFixed(0)},${state.players.p1.y.toFixed(0)}) / p2: ${state.scores.p2}점 (${state.players.p2.x.toFixed(0)},${state.players.p2.y.toFixed(0)}) `, 20, HEIGHT-20);
 
     //코인
     ctx.fillStyle = "#f59e0b";
@@ -157,6 +161,19 @@ export function mount(container, bridge, options = {}) {
     ctx.arc(state.coin.x, state.coin.y, state.coin.radius, 0, Math.PI*2);
     ctx.fill();
   
+     for( const id of ["p1","p2"]) {
+      const player = state.players[id];
+      ctx.fillStyle = player.color;
+      ctx.beginPath()
+      ctx.arc(player.x, player.y, 20,0,Math.PI*2);
+      ctx.fill();
+    }
+    if (state.finished) {
+      ctx.fillStyle = "#dc2626";
+      ctx.font = "bold 22px Malgun Gothic, sans-serif";
+      ctx.fillText("경기 종료! 다시 연결해 새 경기를 시작하세요.", 75, HEIGHT / 2);
+    }
+    
   }
 
   let rafId = 0;

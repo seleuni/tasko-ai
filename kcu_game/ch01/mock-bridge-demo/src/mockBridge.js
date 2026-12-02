@@ -22,6 +22,10 @@ export function createMockBridge(roomId, playerId, callbacks = {}) {
       for (const handler of streamHandlers) {
         handler(packet.type, packet.payload, packet.senderId);
       }
+    } else if (packet.kind === "log") {
+      if (callbacks.onLog) {
+        callbacks.onLog(packet.text, packet.level);
+      }
     }
   };
 
@@ -43,8 +47,12 @@ export function createMockBridge(roomId, playerId, callbacks = {}) {
       return () => streamHandlers.delete(handler);
     },
     emitLog(text, level = "info") {
-      if (callbacks.onLog) { callbacks.onLog(text, level); }
+      if (callbacks.onLog) { callbacks.onLog(text, level); 
+      }
+        channel.postMessage({ kind: "log", senderId: playerId, text, level });
     },
+
+    
     reportResult(result) {
       if (callbacks.onResult) { callbacks.onResult(result); }
     },
