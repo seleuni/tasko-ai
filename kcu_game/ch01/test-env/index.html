@@ -1,0 +1,33 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.9 게임 테스트 하네스</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>1.9 게임 테스트 하네스 (디버그 도우미)</h1>
+      <p class="desc">
+        매번 처음부터 플레이하지 않고, 아래 디버그 버튼으로 점수·승리 조건을 바로 검증합니다.
+      </p>
+
+      <div class="panel">
+        <h2>테스트 도우미 버튼</h2>
+        <div class="buttons">
+          <button id="p1PlusBtn" type="button">1P 점수 +10</button>
+          <button id="p2PlusBtn" type="button">2P 점수 +10</button>
+          <button id="forceWinBtn" type="button">강제 승리 직전(40:40) 세팅</button>
+          <button id="resetBtn" type="button">초기화</button>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <p id="scoreText">1P: 0점 | 2P: 0점 (목표: 50점)</p>
+        <p id="judgeText" class="judge">상태: 경기 진행 중</p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

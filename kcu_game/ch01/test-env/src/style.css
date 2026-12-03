@@ -1,0 +1,58 @@
+/* src/style.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.desc {
+  color: #475569;
+  font-size: 14px;
+}
+
+.panel,
+.status-card {
+  margin-top: 16px;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.panel h2 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.judge {
+  margin-bottom: 0;
+  font-weight: bold;
+  color: #1d4ed8;
+}
