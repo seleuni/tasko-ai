@@ -1,0 +1,40 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.7 오목 완성 모듈 (mount · destroy · 2인 대전)</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>2.7 오목 게임 완성 (2인 대전 &amp; mount · destroy 검증)</h1>
+      <p class="desc">
+        브라우저 탭을 2개 열어 한쪽은 흑돌(1P), 다른 쪽은 백돌(2P)로 연결해 대결해 보세요.
+      </p>
+
+      <div class="toolbar">
+        <label>
+          내 돌:
+          <select id="roleSelect">
+            <option value="black">흑돌 (선공 · 1P)</option>
+            <option value="white">백돌 (후공 · 2P)</option>
+          </select>
+        </label>
+        <button id="mountBtn" type="button">연결 및 마운트</button>
+        <button id="unmountBtn" type="button">언마운트 (destroy)</button>
+        <button id="lockBtn" type="button">입력 잠금: 해제됨</button>
+        <span id="instanceBadge" class="badge">활성 인스턴스: 0개</span>
+      </div>
+
+      <div class="layout">
+        <div id="gameContainer" class="stage-box"></div>
+        <aside class="log-box">
+          <h2>기보 · 시스템 로그</h2>
+          <ul id="logList"></ul>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

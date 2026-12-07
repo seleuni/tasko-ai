@@ -1,0 +1,25 @@
+/* src/style.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 28px auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+canvas {
+  display: block;
+  margin: 16px auto 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}

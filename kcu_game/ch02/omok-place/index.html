@@ -1,0 +1,23 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.4 오목 착수와 입체 바둑돌</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>2.4 오목 착수와 입체 바둑돌</h1>
+      <div class="bar">
+        <span id="turnText" class="turn">현재 차례: 흑돌 (0수)</span>
+        <div class="actions">
+          <button id="undoBtn" type="button">한 수 무르기</button>
+          <button id="resetBtn" type="button">다시 시작</button>
+        </div>
+      </div>
+      <canvas id="omokCanvas"></canvas>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
