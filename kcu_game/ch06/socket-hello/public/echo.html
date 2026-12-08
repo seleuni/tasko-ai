@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>에코</title>
+</head>
+<body>
+  <h1>Socket.10 에코</h1>
+  <p>내 소켓 id: <b id="myId>연결 중..</b></p>
+  <input id= "textInput" value="안녕 서버"/>
+  <button id=""sendBtn">보내기</button>
+  <ul id="log"></ul>
+
+  <!-- Socket.IO 서버가 이 주소로 브라우저용 라이브러리를 나눠 준다 -->
+  <script src="socket.io/socket.io.js"></script>
+  <script>
+    const socket = io(); // 이 페이지를 준 서버(localhost:3000)에 연결한다
+    const log = document.getElementById("log");
+    
+    function addLog(text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      log.appendChild(li);
+    }
+    
+    socket.on("connct", ()=> {
+      document.getElementById("myId").textContent = socket.id;
+    });
+      
+      // 서버가 "ping:reply" 이벤트를 보내면 받는다
+      socket.on("ping:reply", (text)=> {
+        addLog(text);
+      });
+
+      document.getElementById("sendBtn").addEventListener("click", () => {
+        const text= document.getElementById("textInput").valuel
+        socket.emit("ping:send", text); //서버로 "ping:send" 이벤트를 보낸다.
+      });
+    
+  </script>
+</body>
+</html>

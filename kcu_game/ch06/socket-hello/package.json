@@ -1,0 +1,15 @@
+{
+  "name": "socket-hello",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "echo": "node src/echo.js",
+    "targets": "node src/targets.js",
+    "status": "node src/status.js",
+    "cors": "node --watch src/corsCheck.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

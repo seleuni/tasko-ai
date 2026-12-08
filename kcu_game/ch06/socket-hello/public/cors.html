@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.1 CORS 막혀 보기</title>
+</head>
+<body>
+   <h1>CORS 막혀 보기</h1>
+   <p> 이페이지의 출처: <b id="origin"></b></p>
+   <p>
+    <button id="fetchBtn">4001번에 /health 요청</button>
+    <button id="socketBtn">4001번에 소켓 연결</button>
+    </p>
+    <ul id="log"></ul>
+
+ <!-- 브라우저용 Socket.IO 라이브러리는 4001번 서버에서 받는다 -->
+  <script src="http://localhost:4001/socket.io/socket.io.js"></script>
+  <script>
+    const log =document.getElementById("log");
+    document.getElementById("origin").textContent= location.origin;
+
+    function addLog(text) {
+      const li = document.createElement("li");
+      li.textContent=text;
+      log.appendChild(li);
+    }
+    
+    document.getElementById("fetchBtn").addEventListener("click",()=> {
+      fetch("http://localhost:4001/health")
+      .then((res)=> res.json())
+      .then((data)=>addLog(`fetch 성공: ${JSON.stringify(data)}`))
+      .catch(()=> addLog("fetch 막힘: F12 콘솔에서 CORS 오류를 확인한다"));
+    });
+
+    document.getElementById("socketBtn").addEventListener("click", ()=>{
+    // 실패해도 다시 시도하지 않게 reconnection을 
+      const socket = io("http://localhost:4001", { reconnection: false });
+        socket.on("connect", () => {
+          addLog(`소켓 연결 성공: ${socket.id}`);
+          socket.disconnect();
+        });
+        socket.on("connect_error", () => {
+          addLog("소켓 연결 막힘: F12 콘솔에서 CORS 오류를 확인한다");
+        });
+      });
+  </script>
+</body>
+</html>
