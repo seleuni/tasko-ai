@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.3 보내는 대상 비교</title>
+</head>
+<body>
+  <h1>보내는 대상을 비교</h1>
+  <p>
+  <button id="room1Btn">방1</button>
+  <button id="room2Btn">방2</button>
+  </p>
+  <p>
+    <button data-event="send:me">나에게만</button>
+    <button data-event="send:all">모두에게</button>
+    <button data-event="send:room">방 전체</button>
+    <button data-event="send:others">방에서 나빼고</button>
+  </p>
+  <ul id="log"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const log = document.getElementById("log");
+    socket.on("note",
+    (note)=>{
+      const li = document.createElement("li");
+      li.textContent = note;
+      log.appendChild(li);
+    }
+  );
+
+    document.getElementById("room1Btn").addEventListener("click", ()=>{
+      socket.emit("room:join", "room-1");
+    });
+    document.getElementById("room2Btn").addEventListener("click", ()=>{
+      socket.emit("room:join", "room-2");
+    });
+
+    for(const btn of document.querySelectorAll("[data-event]")){
+      btn.addEventListener("click",()=>{
+        socket.emit(btn.dataset.event, "hello");
+      });
+      
+    }
+
+
+  </script>
+</body>
+</html>

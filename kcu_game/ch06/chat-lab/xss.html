@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6.2 innerHTML과 textContent 비교</title>
+    <style>
+      body { font-family: sans-serif; padding: 16px; }
+      #textInput { width: 360px; }
+      .bubble { min-height: 24px; margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: #e2e8f0; width: 360px; }
+    </style>
+  </head>
+  <body>
+    <p>상대가 보낸 메시지라고 생각하고 아래 글자를 화면에 넣어 본다.</p>
+    <input id="textInput" value="<img src=x onerror=alert('XSS!')>" />
+    <p>
+      <button id="htmlBtn">innerHTML로 넣기 (위험)</button>
+      <button id="textBtn">textContent로 넣기 (안전)</button>
+    </p>
+    <div>innerHTML 말풍선:</div>
+    <div class="bubble" id="htmlBubble"></div>
+    <div>textContent 말풍선:</div>
+    <div class="bubble" id="textBubble"></div>
+
+    <script>
+      const textInput = document.getElementById("textInput");
+
+      // 위험: 글자를 HTML 태그로 해석한다
+      document.getElementById("htmlBtn").addEventListener("click", () => {
+        document.getElementById("htmlBubble").innerHTML = textInput.value;
+      });
+
+      // 안전: 글자를 글자 그대로만 넣는다
+      document.getElementById("textBtn").addEventListener("click", () => {
+        document.getElementById("textBubble").textContent = textInput.value;
+      });
+    </script>
+  </body>
+</html>
