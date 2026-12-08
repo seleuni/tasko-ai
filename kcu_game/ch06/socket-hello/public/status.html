@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6.5 연결 끊김과 재연결</title>
+    <style>
+      #badge { display: inline-block; padding: 4px 12px; border-radius: 999px; color: #ffffff; background: #94a3b8; }
+      #badge.on { background: #16a34a; }
+      #badge.off { background: #dc2626; }
+    </style>
+  </head>
+  <body>
+    <h1>연결 끊김과 재연결</h1>
+    <p>상태: <span id="badge">연결 중...</span></p>
+    <p>
+      <input id="textInput" value="안녕" disabled />
+      <button id="sendBtn" disabled>보내기</button>
+    </p>
+    <ul id="log"></ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const badge = document.getElementById("badge");
+      const textInput = document.getElementById("textInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const log = document.getElementById("log");
+
+      function addLog(text) {
+        const li = document.createElement("li");
+        const time = new Date().toLocaleTimeString("ko-KR");
+        li.textContent = `${time} ${text}`;
+        log.appendChild(li);
+      }
+
+      // 연결되면(처음 연결과 재연결 모두) 입력창을 연다
+      socket.on("connect", () => {
+        badge.textContent = "연결됨";
+        badge.className = "on";
+        textInput.disabled = false;
+        sendBtn.disabled = false;
+        addLog(`connect: 새 소켓 id ${socket.id}`);
+      });
+
+      // 끊기면 입력창을 잠근다
+      socket.on("disconnect", (reason) => {
+        badge.textContent = "연결 끊김 (재연결 대기)";
+        badge.className = "off";
+        textInput.disabled = true;
+        sendBtn.disabled = true;
+        addLog(`disconnect: ${reason}`);
+      });
+
+      // 재연결을 시도할 때마다 몇 번째 시도인지 알려 준다
+      socket.io.on("reconnect_attempt", (attempt) => {
+        addLog(`재연결 시도 ${attempt}번째`);
+      });
+
+      sendBtn.addEventListener("click", () => {
+        socket.emit("say", textInput.value);
+        addLog(`보냄: ${textInput.value}`);
+      });
+    </script>
+  </body>
+</html>

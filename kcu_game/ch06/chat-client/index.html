@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6.6 재사용 실시간 채팅 모듈</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>6.6 실시간 채팅 (Socket.IO · 자동 스크롤 · 입력 제한)</h1>
+      <div class="join-bar">
+        <input id="roomInput" type="text" value="room-1" placeholder="방 이름" />
+        <input id="nickInput" type="text" value="플레이어1" placeholder="닉네임" />
+        <button id="joinBtn" type="button">입장하기</button>
+        <button id="leaveBtn" type="button" class="secondary">퇴장(destroy)</button>
+        <span id="connBadge" class="badge">연결 대기</span>
+      </div>
+      <div id="chatContainer" class="chat-host"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

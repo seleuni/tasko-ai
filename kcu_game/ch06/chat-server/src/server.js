@@ -11,6 +11,12 @@ const app = express();
 // 개발용: 모든 출처 허용. 배포할 때는 11.4절처럼 내 웹 주소만 허용한다
 app.use(cors());
 
+// 주소 루트를 브라우저로 열었을 때 Express 기본 404(CSP default-src 'none')가 뜨면
+// DevTools 요청이 막혀 콘솔에 CSP 에러가 나므로, 헤더 없는 일반 응답을 준다
+app.get("/", (_req, res) => {
+  res.type("text/plain; charset=utf-8").send("kcu-game-chat-server 실행 중 (상태 확인: /health)");
+});
+
 // 서버가 살아 있는지 브라우저에서 바로 확인하는 헬스 체크 주소
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "kcu-game-chat-server", time: Date.now() });

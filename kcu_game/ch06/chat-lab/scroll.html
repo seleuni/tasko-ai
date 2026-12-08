@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6.4 스마트 자동 스크롤 연습</title>
+    <style>
+      body { font-family: sans-serif; padding: 16px; }
+      .box { position: relative; width: 360px; }
+      #list { height: 300px; overflow-y: auto; border: 1px solid #cbd5e1; padding: 8px; margin: 0; list-style: none; }
+      #list li { padding: 8px; margin-bottom: 8px; background: #e2e8f0; border-radius: 8px; }
+      #unreadBtn { display: none; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); }
+      #numbers { font-family: monospace; }
+    </style>
+  </head>
+  <body>
+    <p>
+      <button id="addBtn">상대 메시지 1개 받기</button>
+      <label><input type="checkbox" id="smartCheck" checked /> 스마트 자동 스크롤</label>
+    </p>
+    <div class="box">
+      <ul id="list"></ul>
+      <button id="unreadBtn">새 메시지 ↓</button>
+    </div>
+    <p id="numbers"></p>
+
+    <script>
+      const list = document.getElementById("list");
+      const unreadBtn = document.getElementById("unreadBtn");
+      const numbers = document.getElementById("numbers");
+      const smartCheck = document.getElementById("smartCheck");
+      let count = 0;
+      let unreadCount = 0;
+
+      // 세 높이 값과 gap을 화면 아래에 보여 준다
+      function showNumbers() {
+        const gap = list.scrollHeight - list.scrollTop - list.clientHeight;
+        numbers.textContent =
+          `scrollHeight ${list.scrollHeight} - scrollTop ${Math.round(list.scrollTop)}` +
+          ` - clientHeight ${list.clientHeight} = gap ${Math.round(gap)}`;
+      }
+
+      function isNearBottom() {
+        const gap = list.scrollHeight - list.scrollTop - list.clientHeight;
+        return gap < 48;
+      }
+
+      function scrollToBottom() {
+        list.scrollTop = list.scrollHeight;
+        unreadCount = 0;
+        unreadBtn.style.display = "none";
+      }
+
+      function addMessage() {
+        // 체크를 끄면 위치와 상관없이 항상 맨 아래로 내린다(나쁜 예)
+        const shouldStick = smartCheck.checked ? isNearBottom() : true;
+
+        count = count + 1;
+        const li = document.createElement("li");
+        li.textContent = `상대 메시지 ${count}`;
+        list.appendChild(li);
+
+        if (shouldStick) {
+          scrollToBottom();
+        } else {
+          unreadCount = unreadCount + 1;
+          unreadBtn.textContent = `새 메시지 ${unreadCount}건 ↓`;
+          unreadBtn.style.display = "block";
+        }
+        showNumbers();
+      }
+
+      list.addEventListener("scroll", () => {
+        if (isNearBottom()) {
+          unreadCount = 0;
+          unreadBtn.style.display = "none";
+        }
+        showNumbers();
+      });
+      unreadBtn.addEventListener("click", () => {
+        scrollToBottom();
+        showNumbers();
+      });
+      document.getElementById("addBtn").addEventListener("click", addMessage);
+
+      // 처음에 메시지 12개를 넣어 스크롤이 생기게 한다
+      for (let i = 0; i < 12; i++) addMessage();
+    </script>
+  </body>
+</html>
