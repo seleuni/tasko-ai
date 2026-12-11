@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7.4 게임 + 채팅 결합 통합 화면</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>7.4 게임 + 채팅 결합 (Socket Bridge · 포커스 분리)</h1>
+
+      <div class="toolbar">
+        <input id="roomInput" type="text" value="room-1" placeholder="방 이름" />
+        <input id="nickInput" type="text" value="플레이어1" placeholder="닉네임" />
+        <select id="gameSelect">
+          <option value="omok">오목 (바닐라 Canvas)</option>
+          <option value="board-draw">그림그리기 (Konva.js)</option>
+          <option value="yutnori">윷놀이 (Konva.js)</option>
+          <option value="raccoon">대결 너구리 (Phaser 3)</option>
+        </select>
+        <select id="roleSelect">
+          <option value="p1">1P (흑 / 청 / 파랑)</option>
+          <option value="p2">2P (백 / 홍 / 주황)</option>
+        </select>
+        <button id="startBtn" type="button">연결 및 게임 시작</button>
+        <button id="stopBtn" type="button" class="secondary">종료(destroy)</button>
+        <span id="focusBadge" class="badge">포커스: 게임 조작 중</span>
+      </div>
+
+      <p class="hint">
+        단축키: <strong>Enter</strong>를 누르면 채팅 입력창으로 이동(게임 키 자동 잠금),
+        <strong>Esc</strong>를 누르면 다시 게임 조작으로 돌아옵니다.
+      </p>
+
+      <div class="layout">
+        <section id="gameContainer" class="game-box"></section>
+        <aside id="chatContainer" class="chat-host"></aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "game-chat-client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "konva": "^9.3.18",
+    "phaser": "^3.88.2",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  }
+}

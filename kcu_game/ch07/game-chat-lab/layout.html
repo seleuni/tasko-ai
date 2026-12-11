@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게임 + 채팅 레이아웃 연습</title>
+  <style>
+      body { margin: 0; padding: 16px; font-family: sans-serif; }
+      .workspace { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+      .game { height: 480px; background: #1e293b; color: #ffffff; display: flex; align-items: center; justify-content: center; }
+      .chat-host { height: 620px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #cbd5e1; }
+      .chat-messages { flex: 1; overflow-y: auto; margin: 0; padding: 8px 8px 8px 28px; }
+      .chat-form { padding: 8px; border-top: 1px solid #cbd5e1; }
+      @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+  <p><button id="addBtn">메시지 100개 추가<span id="status"></span></button></p>
+    <div class="workspace">
+      <div class="game" id="game">게임자리</div>
+      <div class="chat-host" id="chat-host">
+        <ul class="chat-messages" id="list"></ul>
+        <div class="chat-form"><input placeholder="메시지 입력"/></div>
+    </div>
+   </div>
+    <script>
+      const list = document.getElementById("list");
+      const status = document.getElementById("status");
+
+      let count = 0;
+
+      function report() {
+        const game = document.getElementById("game");
+        const gameTop = game.getBoundingClientRect().top;
+        const pageHeight = document.documentElement.scrollHeight;
+        status.textContent = `메시지 ${count}개 | 페이지 높이 ${pageHeight}px | 게임 화면의 위치: ${Math.round(gameTop)}px`;
+      }
+
+      document.getElementById("addBtn").addEventListener("click", 
+        () => {
+          for(let i= 0; i<100; i++) {
+            count++;
+            const li = document.createElement("li");
+            li.textContent = `채팅 메시지 ${count}`;
+            list.appendChild(li);
+          }
+          report();
+        }
+      );
+    </script>
+</body>
+</html>

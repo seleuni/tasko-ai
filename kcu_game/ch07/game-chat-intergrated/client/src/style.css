@@ -1,0 +1,221 @@
+/* client/src/style.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background-color: #475569;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.badge.chat-focus {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.hint {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* 2컬럼 그리드: 왼쪽 게임(남는 폭 1fr) + 오른쪽 채팅(340px 고정) */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start; /* 칸 높이를 서로 맞추지 않고 자기 높이만 쓴다 */
+}
+
+/* 창 폭 980px 이하: 1컬럼으로 바꿔 채팅이 게임 아래로 내려간다 */
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.game-box {
+  min-height: 620px;
+  padding: 14px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 채팅 바깥 상자: 높이를 620px로 고정하고 넘치는 부분은 잘라 낸다 */
+.chat-host {
+  height: 620px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* mountChat(6.6절)이 만드는 상자: 메시지 목록·입력창을 위에서 아래로 쌓는다 */
+.chat-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+/* 메시지 목록: 남은 높이를 모두 쓰고, 넘치면 이 안에서만 스크롤한다 */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.msg-row.mine {
+  align-items: flex-end;
+}
+
+.msg-row.system {
+  align-items: center;
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.msg-bubble {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.msg-row.mine .msg-bubble {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.msg-system-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.msg-system-pill.win {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.msg-system-pill.warn {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.unread-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 12px;
+  display: none;
+}
+
+.chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.chat-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px 8px;
+  font-size: 11px;
+  color: #64748b;
+  background-color: #f8fafc;
+}
+
+.chat-error {
+  color: #dc2626;
+  font-weight: bold;
+}
